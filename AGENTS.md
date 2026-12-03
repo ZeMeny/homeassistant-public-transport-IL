@@ -36,8 +36,8 @@ pytest
 ## Code style
 Python 3.12+, HA conventions, type hints, `ruff` for lint/format.
 
-## PR workflow
-Branch per task, small commits, open a PR to `main`; never push to `main`. CI (hassfest, HACS validation, pytest) must pass.
+## Dev process
+Follow the meny-ai-skills Cursor plugin (https://github.com/ZeMeny/meny-ai-skills), with `dev-loop` as the orchestrator. If those skills are not in your skill list (API-launched cloud agents), read them from `~/.cursor/plugins/cache/zemeny-meny-ai-skills/*/*/skills/<name>/SKILL.md` before starting. If they can't be found either, stop and report rather than guess. Never push to `main`.
 
 ## Definition of done
 - [ ] Acceptance criteria met; tests pass; hassfest + HACS validation clean
@@ -56,10 +56,6 @@ Work can start two ways that feed the same loop:
 
 Every request must have an issue so work is tracked.
 
-Features: the designer drafts `SPEC.md` as a PR that links the issue with `Refs #N`. The human approves the spec (gate A), then the plan (gate B, no code before this), then implementation, independent review, and human merge.
-
-Bugs: reproduce first and add a failing test. Write a short plan in the issue or PR for human approval when the fix is non-trivial, then fix, independent review, and human merge. Skip the SPEC unless the bug reveals a behavior change.
-
-Each stage is recorded as a comment on the issue. Agents never merge and never push to main.
+Each stage is recorded as a comment on the issue.
 
 The labels `feature-request` and `bug` must exist in the repo.
